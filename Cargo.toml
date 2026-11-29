@@ -17,19 +17,19 @@ rust-version    = "1.100.0"
 version         = "0.1.0"
 
 [workspace.dependencies]
-anyhow              = "1.0.104"
+anyhow              = "1.0.105"
 async-trait         = "0.1.92"
 axum                = "0.8.9"
 axum-prometheus     = "0.9.0"
 chrono              = { version = "0.4.45", features = ["serde"] }
-clap                = { version = "4.6.9", features = ["derive"] }
+clap                = { version = "4.6.10", features = ["derive"] }
 config              = { version = "0.15.27", default-features = false, features = ["yaml"] }
 csv                 = "1.4.0"
 testcontainers      = "0.27.3"
 handlebars          = "6.4.4"
 http                = "1.5.0"
 http-body-util      = "0.1.5"
-hyper               = { version = "1.12.0", features = ["http1", "server"] }
+hyper               = { version = "1.13.0", features = ["http1", "server"] }
 isocountry          = "0.3.2"
 itertools           = "0.14.0"
 jsonschema          = "0.38.1"
@@ -56,10 +56,10 @@ tower               = { version = "0.5.3", features = ["limit", "timeout"] }
 tower-http          = { version = "0.6.11", features = ["compression-gzip", "propagate-header", "request-id", "trace"] }
 tracing             = { version = "0.1.44", features = ["attributes"] }
 tracing-subscriber  = { version = "0.3.23", features = ["env-filter", "fmt", "json", "registry", "std"] }
-url                 = { version = "2.5.8", features = ["serde"] }
+url                 = { version = "2.5.9", features = ["serde"] }
 uuid                = { version = "1.29.3", features = ["serde", "v4"] }
 validator           = { version = "0.20.0", features = ["derive"] }
-walkdir             = "2.5.0"
+walkdir             = "2.5.1"
 
 [workspace.dependencies.sqlx]
 version = "0.9.1"
