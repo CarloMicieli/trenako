@@ -1,5 +1,10 @@
 # Trenako Multi-User Manifest Schema Migration Plan
 
+> **📌 NOTE**: This document has been split into 16 focused documents for easier review.  
+> **👉 [See the split documents here](00-INDEX.md)** or start with [README.md](README.md)
+> 
+> This monolithic version is preserved for reference and offline reading.
+
 ## 1. Executive Summary
 
 This document describes the comprehensive migration plan for Trenako to support the Rusty Shed Import Manifest schema (`manifest_schema.json v1.0`), transforming it from a single-user application to a multi-user, multi-tenant system while aligning its domain model, database schema, REST API, and OpenAPI specification with the target schema.
