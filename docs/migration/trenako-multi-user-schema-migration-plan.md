@@ -2763,38 +2763,50 @@ async fn test_import_export_roundtrip() {
 
 ---
 
-### Phase 7: Import/Export Compatibility
-**Duration:** 1-2 days
+### Phase 7: Admin Functionality and User Proposal Workflow (NEW)
+**Duration:** 2-3 days
 **Dependencies:** Phase 6 (API endpoints ready)
-**Objective:** Implement import and export of Rusty Shed manifests.
+**Objective:** Implement admin catalog management and user proposal workflow.
 
 **Tasks:**
-1. Create import handler: POST /api/v1/users/{userId}/import
-   - Parse manifest JSON
-   - Validate against JSON schema
-   - Validate referential integrity
-   - Create/update entities in database
-   - Return import summary
+1. Create RailwayModelProposal entity and database table
+   - proposer_id, proposed_model_data, status, reviewer_id, review_feedback
+   - Add deleted_at timestamp (soft delete)
 
-2. Create export handler: GET /api/v1/users/{userId}/export
-   - Query all user-owned entities
-   - Serialize to Rusty Shed manifest format
-   - Include all referenced shared catalog entities
-   - Return manifest JSON
+2. Create proposal repository and service layer
+   - Insert proposal, update status, fetch pending proposals
 
-3. Create referential integrity validator
-4. Create manifest parser and serializer
-5. Add error types for import/export failures
+3. Create API endpoints:
+   - POST /api/v1/users/{userId}/railway-model-proposals (user proposes)
+   - GET /api/v1/users/{userId}/railway-model-proposals (user views own)
+   - GET /api/v1/admin/railway-model-proposals (admin views all pending)
+   - PATCH /api/v1/admin/railway-model-proposals/{proposalId} (approve/reject)
 
-**Files to create:** 
-- crates/services/server/src/handlers/api/import_export.rs
-- crates/libs/data/src/import_export.rs
+4. Create admin role and authorization checks
+   - Add `is_admin` to User entity
+   - Admin-only endpoints require role check
+
+5. Implement proposal approval workflow
+   - On approval: Create RailwayModel and return ID to proposer
+   - On rejection: Store feedback for user to view
+
+6. Create seller favoriting endpoints
+   - POST /api/v1/users/{userId}/favorite-sellers/{sellerId}
+   - DELETE /api/v1/users/{userId}/favorite-sellers/{sellerId}
+   - GET /api/v1/users/{userId}/favorite-sellers
+
+**Files to create/modify:**
+- Create: crates/libs/catalog/src/railway_model_proposals/
+- Create: crates/services/server/src/handlers/api/admin/
+- Modify: users entity to include is_admin flag
+- Modify: sellers repository to remove owner_id, add favorite tracking
 
 **Acceptance Criteria:**
-- Import validates schema and referential integrity
-- Export includes all user data and referenced catalog entities
-- Round-trip test passing (import then export produces equivalent manifest)
-- Error handling for invalid manifests
+- Proposal workflow works end-to-end
+- Admin can approve proposals → creates RailwayModel
+- Admin can reject proposals → user sees feedback
+- Seller favoriting works correctly
+- Role-based access control enforced
 
 ---
 
@@ -2806,24 +2818,38 @@ async fn test_import_export_roundtrip() {
 **Tasks:**
 1. Add unit tests for all domain models
    - Validation, serialization, TRN generation
+   - RailwayModelProposal status transitions
+   - Seller favoriting logic
+
 2. Add integration tests for all repositories
    - Cross-user isolation, FK constraints
+   - Soft delete behavior for catalog entities
+   - Proposal workflow database operations
+
 3. Add API endpoint tests
    - Happy path, error cases, auth required
-4. Add import/export tests
-   - Valid/invalid manifests, referential integrity
-5. Add end-to-end tests
-   - Create user, login, create collection, add items, export, import as new user
-6. Run all existing tests to verify no regressions
-7. Update OpenAPI spec documentation
-8. Document breaking changes and migration path for existing users
+   - User proposal submission and viewing
+   - Admin proposal approval/rejection
+   - Seller favoriting endpoints
+
+4. Add end-to-end tests
+   - Create user, login, create collection, add items
+   - User submits railway model proposal
+   - Admin approves proposal → new model appears in catalog
+   - Admin rejects proposal → user sees feedback
+   - User favorites and unfavorites sellers
+
+5. Run all existing tests to verify no regressions
+6. Update OpenAPI spec documentation
+7. Document breaking changes and new features
 
 **Acceptance Criteria:**
 - All tests passing (unit, integration, API, E2E)
 - Code coverage > 80% for critical paths
 - OpenAPI spec matches implementation
 - No regressions in existing functionality
-- Breaking changes documented
+- Proposal workflow fully tested
+- Soft delete behavior verified
 
 ---
 
@@ -2881,54 +2907,143 @@ async fn test_import_export_roundtrip() {
 
 ---
 
-## 17. Unresolved Questions and Assumptions
+## 17. Unresolved Questions and Assumptions - RESOLVED
 
-### Questions Requiring Clarification
+### Decisions Confirmed by Project Team
 
-1. **Seller Ownership**:
-   - Should Sellers be fully private per-user, or allow sharing/marketplace functionality?
-   - Assumption: Private per-user (not shared)
+#### ✅ 1. Seller Ownership - RESOLVED
+**Decision**: Sellers are **SHARED** global resources
+- Sellers table has NO `owner_id` column
+- Users can favorite sellers via new `user_favorite_sellers` join table
+- **Implementation**: 
+  - `sellers` table: id, name, slug, email, website, is_active, metadata
+  - `user_favorite_sellers` table: (user_id, seller_id) - tracks user preferences
+  - Endpoints: GET /api/v1/sellers (public list), POST/DELETE /api/v1/users/{userId}/favorite-sellers/{sellerId}
 
-2. **Prototype and FormationCategory Sharing**:
-   - Should these support public (shared) vs. private ownership?
-   - Assumption: Support `is_public` flag; public resources readable by all
+#### ✅ 2. Prototype and FormationCategory Sharing - RESOLVED
+**Decision**: 
+- **Prototype**: ALWAYS PUBLIC/SHARED (master data, non-private)
+  - Remove `is_public` flag; treat as immutable reference catalog
+  - Endpoints: GET /api/v1/prototypes (read-only for users)
+- **FormationCategory**: User-created with VISIBILITY FLAG
+  - Add `is_public` boolean (true = shared, false = user-private)
+  - Endpoints: GET/POST /api/v1/users/{userId}/formation-categories
 
-3. **Authentication Strategy**:
-   - JWT with refresh tokens, OAuth2, or session-based?
-   - Assumption: JWT with refresh tokens (1 hour access, 7 days refresh)
+#### ✅ 3. Authentication Strategy - CONFIRMED
+**Decision**: JWT with refresh tokens (as planned)
+- Access token TTL: 1 hour
+- Refresh token TTL: 7 days
+- Bearer token in Authorization header
+- Proceed with existing assumption
 
-4. **Coupler Types**:
-   - Should users be able to define custom coupler types, or use predefined catalog?
-   - Assumption: Shared predefined catalog only
+#### ✅ 4. Coupler Types - CONFIRMED
+**Decision**: Predefined shared catalog only (non-customizable)
+- CouplerType is immutable reference data
+- No user customization allowed
+- Endpoints: GET /api/v1/coupler-types (read-only)
 
-5. **Data Migration for Existing Users**:
-   - How to migrate single-user data to multi-user model?
-   - Assumption: Create default "My Collection" per existing user, migrate all data there
+#### ✅ 5. Existing User Data Migration - OUT OF SCOPE
+**Decision**: NO MIGRATION REQUIRED
+- Trenako and Rusty Shed are separate systems for now
+- No data import from existing single-user Trenako to multi-user version
+- Users start fresh with the new multi-user platform
+- **Impact**: Phase 7 (Import/Export) is REMOVED
 
-6. **Import Conflict Resolution**:
-   - If importing manifest with duplicate collection names, merge or error?
-   - Assumption: Error (prevent accidental overwrites); user must rename first
+#### ✅ 6. Import/Export - OUT OF SCOPE
+**Decision**: Import/Export functionality REMOVED from scope
+- Manifest import/export not required for initial multi-user implementation
+- API serves as integration point for future Rusty Shed compatibility
+- May be added as Phase 9+ in future work
+- **Impact**: Phase 7 completely eliminated; reduces scope by 1-2 days
 
-7. **Admin Functionality**:
-   - Should admins be able to create/edit shared catalog entities?
-   - Assumption: Out of scope for this migration (catalog is read-only except for import/initial load)
+#### ✅ 7. Admin Functionality - NEW FEATURE
+**Decision**: Admin can create/edit railway models + USER PROPOSAL WORKFLOW
+- **Admin Capability**: POST /api/v1/admin/railway-models (create shared catalog)
+- **User Proposal Workflow** (NEW):
+  1. Users propose new RailwayModel via POST /api/v1/users/{userId}/railway-model-proposals
+  2. Admins review pending proposals via GET /api/v1/admin/railway-model-proposals
+  3. Admins approve (creates RailwayModel) or reject with feedback
+  4. Users view proposal status and feedback
 
-8. **Soft Deletes**:
-   - Should deleted entities be hard-deleted or soft-deleted with tombstones?
-   - Assumption: Hard delete; audit trail only via Metadata timestamps
+**New Entity: RailwayModelProposal**
+```rust
+pub struct RailwayModelProposal {
+    pub id: ProposalId,  // UUID
+    pub proposer_id: UserId,
+    pub manufacturer_id: ManufacturerId,
+    pub product_code: String,
+    pub railway_id: RailwayId,
+    pub category: CatalogItemCategory,
+    pub name: LocalizedText,
+    pub details: Option<LocalizedText>,
+    pub image: Option<String>,
+    pub status: ProposalStatus,  // PENDING, APPROVED, REJECTED
+    pub reviewer_id: Option<UserId>,  // Admin who reviewed
+    pub review_feedback: Option<String>,
+    pub metadata: Metadata,
+}
 
-### Assumptions Made
+pub enum ProposalStatus {
+    Pending,
+    Approved,
+    Rejected,
+}
+```
 
-1. All new tables will follow the same Metadata pattern (created_at, last_modified_at, version)
-2. User passwords stored as bcrypt hashes, never exposed in API
-3. TRN identifiers are computed/serialized in API layer, not stored in primary keys
-4. All user-owned resources enforce ownership at both database (FK) and application level
-5. Shared catalog entities are immutable by users (no PUT/DELETE endpoints)
-6. Import/export maintains referential integrity without modifying external entities
-7. Pagination defaults: 20 items per page, max 100
-8. All timestamps are UTC
-9. All monetary values are stored as integers (cents) in database, serialized with currency code
-10. LocalizedText always includes English; other languages optional
+**Endpoints Added**:
+- POST /api/v1/users/{userId}/railway-model-proposals (user proposes)
+- GET /api/v1/users/{userId}/railway-model-proposals (user views own)
+- GET /api/v1/admin/railway-model-proposals (admin views all pending)
+- PATCH /api/v1/admin/railway-model-proposals/{proposalId} (admin approves/rejects)
+
+#### ✅ 8. Soft vs. Hard Deletes - RESOLVED
+**Decision**: MIXED approach
+- **Shared Catalog Entities** (Manufacturer, RailwayCompany, RailwayModel, RollingStock, Decoder, TrackProduct, CouplerType, Prototype, Seller):
+  - Use SOFT DELETE via `deleted_at` TIMESTAMP column
+  - Prevents accidental deletion of referenced entities
+  - Queries filter: `WHERE deleted_at IS NULL`
+  - Admin recovery possible
+  
+- **User Data Entities** (Collection, CollectionItem, OwnedRollingStock, MaintenanceCard, TrackInventory, TrainFormation, Wishlist, DigitalRollingStock, FormationCategory):
+  - Use HARD DELETE (cascade per foreign key settings)
+  - User data deletion is permanent
+  - Transactions provide atomicity guarantee
+
+**Database Changes**:
+```sql
+-- Add deleted_at to shared catalog tables
+ALTER TABLE manufacturers ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE railway_companies ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE scales ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE railway_models ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE rolling_stocks ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE decoders ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE track_products ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE coupler_types ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE prototypes ADD COLUMN deleted_at TIMESTAMP;
+ALTER TABLE sellers ADD COLUMN deleted_at TIMESTAMP;
+
+-- Query pattern
+SELECT * FROM manufacturers WHERE deleted_at IS NULL;
+
+-- Foreign key constraint remains valid even if referenced row is "deleted"
+-- Prevents cascading deletions and data loss
+```
+
+---
+
+### Confirmed Assumptions (10 Total)
+
+1. ✅ All new tables follow Metadata pattern (created_at, last_modified_at, version)
+2. ✅ User passwords stored as bcrypt hashes, never exposed in API
+3. ✅ TRN identifiers computed/serialized in API layer, not database primary keys
+4. ✅ All user-owned resources enforce ownership at database (FK) and application level
+5. ✅ Shared catalog entities are read-only for normal users (no PUT/DELETE)
+6. ✅ Pagination defaults: 20 items per page, max 100
+7. ✅ All timestamps are UTC
+8. ✅ All monetary values stored as integers (cents), serialized with currency code
+9. ✅ LocalizedText always includes English; other languages optional
+10. ✅ Seller favoriting is per-user preference, not ownership (no access control)
 
 ---
 
@@ -2974,26 +3089,35 @@ Before merging implementation to main branch, verify:
 - [ ] Refresh token working
 - [ ] AuthContext extractor available to handlers
 
-### Import/Export
-- [ ] Import validates JSON schema
-- [ ] Import validates referential integrity
-- [ ] Import enforces user ownership
-- [ ] Export includes all user data
-- [ ] Export includes referenced shared entities
-- [ ] Round-trip test passing
+### Admin Functionality
+- [ ] RailwayModelProposal entity implemented with status tracking
+- [ ] User proposal submission working (POST /api/v1/users/{userId}/railway-model-proposals)
+- [ ] Admin proposal review working (GET /api/v1/admin/railway-model-proposals)
+- [ ] Admin approval creates RailwayModel correctly
+- [ ] Admin rejection stores feedback for user
+- [ ] Soft delete working for catalog entities (deleted_at timestamp)
+- [ ] Admin role and authorization working
+
+### Seller Favoriting
+- [ ] Sellers table has no owner_id (shared)
+- [ ] user_favorite_sellers join table working
+- [ ] Add/remove favorite endpoints working
+- [ ] User can view their favorite sellers
 
 ### Testing
 - [ ] Unit tests for all domain models
 - [ ] Integration tests for all repositories
 - [ ] API endpoint tests (all CRUD, auth, error cases)
-- [ ] Import/export tests
+- [ ] Proposal workflow tests
 - [ ] Cross-user isolation tests
 - [ ] FK constraint tests
 - [ ] E2E flow tests
+- [ ] Soft delete behavior verified
 
 ### Documentation
 - [ ] OpenAPI spec updated and validated
-- [ ] Migration guide created for existing users
+- [ ] Admin API endpoints documented
+- [ ] User proposal workflow documented
 - [ ] Breaking changes documented
 - [ ] README updated with new API examples
 - [ ] Code comments explain non-obvious logic
@@ -3001,33 +3125,38 @@ Before merging implementation to main branch, verify:
 ### Backward Compatibility
 - [ ] No data loss during migration
 - [ ] Existing tests still pass
-- [ ] Deprecation warnings for changed APIs (if applicable)
+- [ ] Soft delete prevents accidental data loss
 - [ ] Rollback procedure documented
 
 ---
 
 ## 19. Summary and Next Steps
 
-This migration plan transforms Trenako from a single-user catalog application into a multi-user platform with comprehensive user-owned data management, maintaining compatibility with the Rusty Shed Import Manifest schema.
+This migration plan transforms Trenako from a single-user catalog application into a multi-user platform with comprehensive user-owned data management, admin controls, and user contribution workflows.
 
 **Key Architectural Changes:**
 1. Add authentication (JWT) and authorization (user ownership)
-2. Create 20+ new domain entities and database tables
+2. Create 25+ new domain entities and database tables
 3. Rename/restructure existing entities to match target schema
 4. Implement TRN identifier system for all entities
-5. Add import/export functionality for data portability
+5. Add admin functionality for railroad model approvals
+6. Add user proposal workflow for community contributions
+7. Implement soft deletes for catalog data integrity
+8. Add seller favoriting system (users can favorite shared sellers)
 
 **Implementation Approach:**
 - 8 phases, ordered to minimize risk and maximize parallel work
 - Phase 1 (OpenAPI) defines the contract before implementation
 - Phases 2-3 establish multi-user foundation
-- Phases 4-7 implement business logic and APIs
+- Phases 4-6 implement business logic and APIs
+- Phase 7 add admin and proposal workflow
 - Phase 8 comprehensive testing and verification
 
 **Success Criteria:**
 - All 25+ entities implemented with full CRUD APIs
 - Multi-user isolation enforced at database and application level
-- Import/export compatibility with Rusty Shed schema
+- Proposal workflow fully functional (users propose, admins approve)
+- Soft delete for catalog prevents accidental data loss
 - 80%+ test coverage, zero regressions
 - OpenAPI spec matches implementation
 - Zero data loss during migration
