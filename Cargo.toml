@@ -27,7 +27,7 @@ config              = { version = "0.15.27", default-features = false, features 
 csv                 = "1.4.0"
 testcontainers      = "0.27.3"
 handlebars          = "6.4.4"
-http                = "1.5.0"
+http                = "1.6.0"
 http-body-util      = "0.1.5"
 hyper               = { version = "1.13.0", features = ["http1", "server"] }
 isocountry          = "0.3.2"
@@ -51,7 +51,7 @@ slug                = "0.1.6"
 strum               = "0.27.2"
 strum_macros        = "0.27.2"
 thiserror           = "2.0.21"
-tokio               = { version = "1.54.1", features = ["macros", "rt-multi-thread"] }
+tokio               = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 tower               = { version = "0.5.3", features = ["limit", "timeout"] }
 tower-http          = { version = "0.6.11", features = ["compression-gzip", "propagate-header", "request-id", "trace"] }
 tracing             = { version = "0.1.44", features = ["attributes"] }
