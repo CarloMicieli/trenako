@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 ARG RUST_VERSION=1.100.0-bookworm
-ARG RUST_IMAGE_SHA256=d1d47a0f65d7ab1cae69b1e14df0f56d58ad89f96e62f20be5c3c8bd9d61c9eb
+ARG RUST_IMAGE_SHA256=75d26c23c24cc6ea1cdabf0714a6bff8fd7bf3248716043fd7ae86dac7f41b94
 ARG APP_NAME=trenako-server
 ARG RUNTIME_IMAGE_SHA256=45287d89d96414e57c7705aa30cb8f9836ef30ae8897440dd8f06c4cff801eec
 
@@ -30,7 +30,7 @@ RUN --mount=type=bind,source=crates,target=crates \
     <<EOF
 set -e
 
-RUN apt-get update && apt-get install -y \
+apt-get update && apt-get install -y \
     pkg-config \
     libssl-dev \
     && rm -rf /var/lib/apt/lists/*
