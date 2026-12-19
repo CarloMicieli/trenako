@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT railway_id FROM railways WHERE railway_id = $1 AND deleted_at IS NULL LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "railway_id",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "railway_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d9c533392acc74f15f0380e0bc8c5afbd4accc0fcf9b8628e36136167d20f2f9"
+}

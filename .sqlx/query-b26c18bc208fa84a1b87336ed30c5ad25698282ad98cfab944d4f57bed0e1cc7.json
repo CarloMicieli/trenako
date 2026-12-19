@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT catalog_item_id FROM catalog_items WHERE catalog_item_id = $1 AND deleted_at IS NULL LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "catalog_item_id",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "catalog_items",
+            "name": "catalog_item_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b26c18bc208fa84a1b87336ed30c5ad25698282ad98cfab944d4f57bed0e1cc7"
+}

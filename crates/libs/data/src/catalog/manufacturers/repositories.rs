@@ -28,7 +28,7 @@ impl<'db> NewManufacturerRepository<'db, PgUnitOfWork<'db>> for ManufacturersRep
         unit_of_work: &mut PgUnitOfWork,
     ) -> Result<bool, anyhow::Error> {
         let result = sqlx::query!(
-            "SELECT manufacturer_id FROM manufacturers WHERE manufacturer_id = $1 LIMIT 1",
+            "SELECT manufacturer_id FROM manufacturers WHERE manufacturer_id = $1 AND deleted_at IS NULL LIMIT 1",
             manufacturer_id
         )
         .fetch_optional(&mut *unit_of_work.transaction)
@@ -138,6 +138,7 @@ impl<'db> FindAllManufacturersRepository<'db, PgUnitOfWork<'db>> for Manufacture
                     last_modified_at,
                     version
                 FROM manufacturers
+                WHERE deleted_at IS NULL
                 ORDER BY name"#)
             .fetch_all(&mut *unit_of_work.transaction)
             .await
@@ -184,7 +185,7 @@ impl<'db> FindManufacturerByIdRepository<'db, PgUnitOfWork<'db>> for Manufacture
                     created_at,
                     last_modified_at,
                     version
-                FROM manufacturers WHERE manufacturer_id = $1"#, 
+                FROM manufacturers WHERE manufacturer_id = $1 AND deleted_at IS NULL"#,
                 manufacturer_id)
             .fetch_optional(&mut *unit_of_work.transaction)
             .await

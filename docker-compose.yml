@@ -8,7 +8,7 @@ services:
       POSTGRES_DB: trenakodb
       POSTGRES_PASSWORD: mysecretpassword
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     networks:
       - backend
     healthcheck:

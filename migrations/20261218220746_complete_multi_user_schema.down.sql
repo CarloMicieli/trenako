@@ -1,0 +1,20 @@
+DROP TABLE IF EXISTS public.digital_rolling_stocks;
+DROP TABLE IF EXISTS public.coupler_types;
+DROP TABLE IF EXISTS public.decoders;
+DROP TABLE IF EXISTS public.wishlist_items;
+DROP TABLE IF EXISTS public.wishlists;
+DROP TABLE IF EXISTS public.formation_elements;
+DROP TABLE IF EXISTS public.train_formations;
+DROP TABLE IF EXISTS public.formation_categories;
+DROP TABLE IF EXISTS public.prototypes;
+DROP TABLE IF EXISTS public.track_purchases;
+DROP TABLE IF EXISTS public.track_inventory_items;
+DROP TABLE IF EXISTS public.track_inventories;
+DROP TABLE IF EXISTS public.track_products;
+DROP TABLE IF EXISTS public.maintenance_events;
+DROP TABLE IF EXISTS public.maintenance_cards;
+
+DROP VIEW IF EXISTS public.railway_models;
+ALTER TABLE public.rolling_stocks DROP CONSTRAINT IF EXISTS "FK_rolling_stocks_scales";
+ALTER TABLE public.rolling_stocks DROP COLUMN IF EXISTS id_external;
+ALTER TABLE public.rolling_stocks DROP COLUMN IF EXISTS scale_id;

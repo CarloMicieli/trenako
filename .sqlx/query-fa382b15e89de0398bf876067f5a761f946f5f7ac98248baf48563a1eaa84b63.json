@@ -6,17 +6,35 @@
       {
         "ordinal": 0,
         "name": "manufacturer_id",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "manufacturer_id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "name"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "registered_company_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "registered_company_name"
+          }
+        }
       },
       {
         "ordinal": 3,
@@ -41,32 +59,68 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "organization_entity_type"
+          }
         }
       },
       {
         "ordinal": 4,
         "name": "group_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "group_name"
+          }
+        }
       },
       {
         "ordinal": 5,
         "name": "description_de",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "description_de"
+          }
+        }
       },
       {
         "ordinal": 6,
         "name": "description_en",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "description_en"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "description_fr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "description_fr"
+          }
+        }
       },
       {
         "ordinal": 8,
         "name": "description_it",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "description_it"
+          }
+        }
       },
       {
         "ordinal": 9,
@@ -80,6 +134,12 @@
                 "INDUSTRIAL"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "kind"
           }
         }
       },
@@ -96,77 +156,167 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "status"
+          }
         }
       },
       {
         "ordinal": 11,
         "name": "contact_email",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "contact_email"
+          }
+        }
       },
       {
         "ordinal": 12,
         "name": "contact_website_url",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "contact_website_url"
+          }
+        }
       },
       {
         "ordinal": 13,
         "name": "contact_phone",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "contact_phone"
+          }
+        }
       },
       {
         "ordinal": 14,
         "name": "address_street_address",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "address_street_address"
+          }
+        }
       },
       {
         "ordinal": 15,
         "name": "address_extended_address",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "address_extended_address"
+          }
+        }
       },
       {
         "ordinal": 16,
         "name": "address_city",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "address_city"
+          }
+        }
       },
       {
         "ordinal": 17,
         "name": "address_region",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "address_region"
+          }
+        }
       },
       {
         "ordinal": 18,
         "name": "address_postal_code",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "address_postal_code"
+          }
+        }
       },
       {
         "ordinal": 19,
         "name": "address_country",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "address_country"
+          }
+        }
       },
       {
         "ordinal": 20,
         "name": "socials_facebook",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "socials_facebook"
+          }
+        }
       },
       {
         "ordinal": 21,
         "name": "socials_instagram",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "socials_instagram"
+          }
+        }
       },
       {
         "ordinal": 22,
         "name": "socials_linkedin",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "socials_linkedin"
+          }
+        }
       },
       {
         "ordinal": 23,
         "name": "socials_twitter",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "socials_twitter"
+          }
+        }
       },
       {
         "ordinal": 24,
         "name": "socials_youtube",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "socials_youtube"
+          }
+        }
       }
     ],
     "parameters": {

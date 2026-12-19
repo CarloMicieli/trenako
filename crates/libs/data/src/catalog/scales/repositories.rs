@@ -19,10 +19,13 @@ pub struct ScalesRepository;
 #[async_trait]
 impl<'db> NewScaleRepository<'db, PgUnitOfWork<'db>> for ScalesRepository {
     async fn exists(&self, scale_id: &ScaleId, unit_of_work: &mut PgUnitOfWork) -> Result<bool, anyhow::Error> {
-        let result = sqlx::query!("SELECT scale_id FROM scales WHERE scale_id = $1 LIMIT 1", scale_id)
-            .fetch_optional(&mut *unit_of_work.transaction)
-            .await
-            .context("A database failure was encountered while trying to check for scale existence.")?;
+        let result = sqlx::query!(
+            "SELECT scale_id FROM scales WHERE scale_id = $1 AND deleted_at IS NULL LIMIT 1",
+            scale_id
+        )
+        .fetch_optional(&mut *unit_of_work.transaction)
+        .await
+        .context("A database failure was encountered while trying to check for scale existence.")?;
 
         Ok(result.is_some())
     }
@@ -96,6 +99,7 @@ impl<'db> FindAllScalesRepository<'db, PgUnitOfWork<'db>> for ScalesRepository {
                 last_modified_at,
                 version
             FROM scales
+            WHERE deleted_at IS NULL
             ORDER BY name"#
         )
         .fetch_all(&mut *unit_of_work.transaction)
@@ -131,7 +135,7 @@ impl<'db> FindScaleByIdRepository<'db, PgUnitOfWork<'db>> for ScalesRepository {
                 last_modified_at,
                 version
             FROM scales
-            WHERE scale_id = $1"#,
+            WHERE scale_id = $1 AND deleted_at IS NULL"#,
             scale_id
         )
         .fetch_optional(&mut *unit_of_work.transaction)

@@ -11,8 +11,10 @@
 pub mod catalog_items;
 pub mod common;
 pub mod manufacturers;
+pub mod multi_user;
 pub mod railways;
 pub mod scales;
+pub mod trn;
 
 #[cfg(test)]
 mod test_helpers;

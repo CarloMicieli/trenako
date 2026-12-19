@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT manufacturer_id FROM manufacturers WHERE manufacturer_id = $1 AND deleted_at IS NULL LIMIT 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "manufacturer_id",
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "manufacturers",
+            "name": "manufacturer_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5307a731357df5741afa51a0d9713726729eb3adfee04cc0ddd5a2cd21b7200c"
+}

@@ -19,15 +19,18 @@ catalog         = { path = "../../libs/catalog" }
 common          = { path = "../../libs/common" }
 configuration   = { path = "../../libs/configuration" }
 data            = { path = "../../libs/data" }
+users           = { path = "../../libs/users" }
 
 anyhow              = { workspace = true }
 async-trait         = { workspace = true }
 axum                = { workspace = true }
 axum-prometheus     = { workspace = true }
+bcrypt              = { workspace = true }
 chrono              = { workspace = true }
 http-body-util      = { workspace = true }
 hyper               = { workspace = true }
 lazy_static         = { workspace = true }
+jsonwebtoken        = { workspace = true }
 mime                = { workspace = true }
 metrics             = { workspace = true }
 regex               = { workspace = true }

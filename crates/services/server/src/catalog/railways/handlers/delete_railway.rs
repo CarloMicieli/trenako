@@ -1,9 +1,14 @@
+use crate::auth::AuthContext;
+use crate::catalog::soft_delete::{self, SharedResource};
 use crate::state::AppState;
 use axum::extract::{Path, State};
-use axum::response::IntoResponse;
-use catalog::scales::scale_id::ScaleId;
+use catalog::railways::railway_id::RailwayId;
 
-#[tracing::instrument(name = "delete_railway", skip(_app_state))]
-pub async fn handle(Path(_scale_id): Path<ScaleId>, State(_app_state): State<AppState>) -> impl IntoResponse {
-    ().into_response()
+#[tracing::instrument(name = "delete_railway", skip(app_state, auth))]
+pub async fn handle(
+    Path(railway_id): Path<RailwayId>,
+    State(app_state): State<AppState>,
+    auth: AuthContext,
+) -> Result<axum::http::StatusCode, Box<crate::web::problem::ProblemDetail>> {
+    soft_delete::delete(&app_state, &auth, SharedResource::Railway, &railway_id.to_string()).await
 }

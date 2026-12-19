@@ -1,27 +1,51 @@
 {
   "db_name": "PostgreSQL",
-  "query": "SELECT \n                rs.rolling_stock_id as \"rolling_stock_id: RollingStockId\",\n                rs.catalog_item_id as \"catalog_item_id: CatalogItemId\",\n                rs.railway_id as \"railway_id: RailwayId\",\n                r.name as railway_label, \n                rs.rolling_stock_category as \"rolling_stock_category: RollingStockCategory\",\n                rs.livery,\n                rs.length_over_buffers_mm,\n                rs.length_over_buffers_in,\n                rs.type_name,\n                rs.road_number,\n                rs.series,\n                rs.depot,\n                rs.dcc_interface as \"dcc_interface: DccInterface\",\n                rs.control as \"control: Control\",\n                rs.electric_multiple_unit_type as \"electric_multiple_unit_type: ElectricMultipleUnitType\",\n                rs.freight_car_type as \"freight_car_type: FreightCarType\",\n                rs.locomotive_type as \"locomotive_type: LocomotiveType\",\n                rs.passenger_car_type as \"passenger_car_type: PassengerCarType\",\n                rs.railcar_type as \"railcar_type: RailcarType\",\n                rs.service_level as \"service_level: ServiceLevel\",\n                rs.is_dummy,\n                rs.minimum_radius,\n                rs.coupling_socket as \"coupling_socket: CouplingSocket\",\n                rs.close_couplers as \"close_couplers: FeatureFlag\",\n                rs.digital_shunting_coupling as \"digital_shunting_coupling: FeatureFlag\",\n                rs.flywheel_fitted as \"flywheel_fitted: FeatureFlag\",\n                rs.body_shell as \"body_shell: BodyShellType\",\n                rs.chassis as \"chassis: ChassisType\",\n                rs.interior_lights as \"interior_lights: FeatureFlag\",\n                rs.lights as \"lights: FeatureFlag\",\n                rs.sprung_buffers as \"sprung_buffers: FeatureFlag\"\n            FROM rolling_stocks AS rs\n            JOIN railways AS r\n              ON r.railway_id = rs.railway_id\n            WHERE rs.catalog_item_id = $1",
+  "query": "SELECT \n                rs.rolling_stock_id as \"rolling_stock_id: RollingStockId\",\n                rs.catalog_item_id as \"catalog_item_id: CatalogItemId\",\n                rs.railway_id as \"railway_id: RailwayId\",\n                r.name as railway_label, \n                rs.rolling_stock_category as \"rolling_stock_category: RollingStockCategory\",\n                rs.livery,\n                rs.length_over_buffers_mm,\n                rs.length_over_buffers_in,\n                rs.type_name,\n                rs.road_number,\n                rs.series,\n                rs.depot,\n                rs.dcc_interface as \"dcc_interface: DccInterface\",\n                rs.control as \"control: Control\",\n                rs.electric_multiple_unit_type as \"electric_multiple_unit_type: ElectricMultipleUnitType\",\n                rs.freight_car_type as \"freight_car_type: FreightCarType\",\n                rs.locomotive_type as \"locomotive_type: LocomotiveType\",\n                rs.passenger_car_type as \"passenger_car_type: PassengerCarType\",\n                rs.railcar_type as \"railcar_type: RailcarType\",\n                rs.service_level as \"service_level: ServiceLevel\",\n                rs.is_dummy,\n                rs.minimum_radius,\n                rs.coupling_socket as \"coupling_socket: CouplingSocket\",\n                rs.close_couplers as \"close_couplers: FeatureFlag\",\n                rs.digital_shunting_coupling as \"digital_shunting_coupling: FeatureFlag\",\n                rs.flywheel_fitted as \"flywheel_fitted: FeatureFlag\",\n                rs.body_shell as \"body_shell: BodyShellType\",\n                rs.chassis as \"chassis: ChassisType\",\n                rs.interior_lights as \"interior_lights: FeatureFlag\",\n                rs.lights as \"lights: FeatureFlag\",\n                rs.sprung_buffers as \"sprung_buffers: FeatureFlag\"\n            FROM rolling_stocks AS rs\n            JOIN railways AS r\n              ON r.railway_id = rs.railway_id\n            WHERE rs.catalog_item_id = $1\n              AND rs.deleted_at IS NULL\n              AND r.deleted_at IS NULL",
   "describe": {
     "columns": [
       {
         "ordinal": 0,
         "name": "rolling_stock_id: RollingStockId",
-        "type_info": "Uuid"
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "rolling_stock_id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "catalog_item_id: CatalogItemId",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "catalog_item_id"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "railway_id: RailwayId",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "railway_id"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "railway_label",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "name"
+          }
+        }
       },
       {
         "ordinal": 4,
@@ -39,42 +63,90 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "rolling_stock_category"
+          }
         }
       },
       {
         "ordinal": 5,
         "name": "livery",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "livery"
+          }
+        }
       },
       {
         "ordinal": 6,
         "name": "length_over_buffers_mm",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "length_over_buffers_mm"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "length_over_buffers_in",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "length_over_buffers_in"
+          }
+        }
       },
       {
         "ordinal": 8,
         "name": "type_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "type_name"
+          }
+        }
       },
       {
         "ordinal": 9,
         "name": "road_number",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "road_number"
+          }
+        }
       },
       {
         "ordinal": 10,
         "name": "series",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "series"
+          }
+        }
       },
       {
         "ordinal": 11,
         "name": "depot",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "depot"
+          }
+        }
       },
       {
         "ordinal": 12,
@@ -96,6 +168,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "dcc_interface"
+          }
         }
       },
       {
@@ -112,6 +190,12 @@
                 "NO_DCC"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "control"
           }
         }
       },
@@ -131,6 +215,12 @@
                 "TRAIN_SET"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "electric_multiple_unit_type"
           }
         }
       },
@@ -164,6 +254,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "freight_car_type"
+          }
         }
       },
       {
@@ -179,6 +275,12 @@
                 "STEAM_LOCOMOTIVE"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "locomotive_type"
           }
         }
       },
@@ -204,6 +306,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "passenger_car_type"
+          }
         }
       },
       {
@@ -218,6 +326,12 @@
                 "TRAILER_CAR"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "railcar_type"
           }
         }
       },
@@ -238,17 +352,35 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "service_level"
+          }
         }
       },
       {
         "ordinal": 20,
         "name": "is_dummy",
-        "type_info": "Bool"
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "is_dummy"
+          }
+        }
       },
       {
         "ordinal": 21,
         "name": "minimum_radius",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "minimum_radius"
+          }
+        }
       },
       {
         "ordinal": 22,
@@ -269,6 +401,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "coupling_socket"
+          }
         }
       },
       {
@@ -284,6 +422,12 @@
                 "NOT_AVAILABLE"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "close_couplers"
           }
         }
       },
@@ -301,6 +445,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "digital_shunting_coupling"
+          }
         }
       },
       {
@@ -317,6 +467,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "flywheel_fitted"
+          }
         }
       },
       {
@@ -332,6 +488,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "body_shell"
+          }
         }
       },
       {
@@ -346,6 +508,12 @@
                 "PLASTIC"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "chassis"
           }
         }
       },
@@ -363,6 +531,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "interior_lights"
+          }
         }
       },
       {
@@ -379,6 +553,12 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "lights"
+          }
         }
       },
       {
@@ -394,6 +574,12 @@
                 "NOT_AVAILABLE"
               ]
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "rolling_stocks",
+            "name": "sprung_buffers"
           }
         }
       }
@@ -437,5 +623,5 @@
       true
     ]
   },
-  "hash": "8b5d4a54fb1460ab2d3014dce7c767e719417cd288b7907e699fb1a1989217fa"
+  "hash": "15b415807f7880c061ef96bcd9b6907b7b3c7e29ec39e37fe4a792c67acd1dd7"
 }

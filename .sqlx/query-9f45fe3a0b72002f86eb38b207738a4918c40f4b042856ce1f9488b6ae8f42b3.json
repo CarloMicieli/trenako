@@ -6,27 +6,57 @@
       {
         "ordinal": 0,
         "name": "scale_id: ScaleId",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "scale_id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "name"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "ratio",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "ratio"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "gauge_millimeters",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "gauge_millimeters"
+          }
+        }
       },
       {
         "ordinal": 4,
         "name": "gauge_inches",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "gauge_inches"
+          }
+        }
       },
       {
         "ordinal": 5,
@@ -44,27 +74,57 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "track_gauge"
+          }
         }
       },
       {
         "ordinal": 6,
         "name": "description_de",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "description_de"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "description_en",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "description_en"
+          }
+        }
       },
       {
         "ordinal": 8,
         "name": "description_fr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "description_fr"
+          }
+        }
       },
       {
         "ordinal": 9,
         "name": "description_it",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "description_it"
+          }
+        }
       },
       {
         "ordinal": 10,
@@ -87,6 +147,12 @@
                 }
               }
             }
+          }
+        },
+        "origin": {
+          "Table": {
+            "table": "scales",
+            "name": "standards"
           }
         }
       }

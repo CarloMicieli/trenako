@@ -1,0 +1,387 @@
+openapi: 3.0.3
+
+info:
+  title: Trenako API
+  description: Multi-user model railway collection API
+  version: 2.0.0
+
+servers:
+  - url: http://localhost:5000
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ProblemDetail:
+      type: object
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+    AuthToken:
+      type: object
+      required: [accessToken, refreshToken, tokenType, expiresIn]
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        tokenType:
+          type: string
+          example: Bearer
+        expiresIn:
+          type: integer
+          example: 3600
+    User:
+      type: object
+      required: [id, username, email, role, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+          minLength: 3
+        email:
+          type: string
+          format: email
+        firstName:
+          type: string
+        lastName:
+          type: string
+        role:
+          type: string
+          enum: [ADMIN, USER, VIEWER]
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE, SUSPENDED]
+        isAdmin:
+          type: boolean
+    Collection:
+      type: object
+      required: [id, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        isDefault:
+          type: boolean
+        isPublic:
+          type: boolean
+  parameters:
+    UserId:
+      name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+security:
+  - bearerAuth: []
+
+paths:
+  /auth/register:
+    post:
+      tags: [authentication]
+      operationId: register
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username:
+                  type: string
+                  minLength: 3
+                email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+                  minLength: 8
+      responses:
+        "201":
+          description: User registered
+        "401":
+          description: Invalid registration
+  /auth/login:
+    post:
+      tags: [authentication]
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        "200":
+          description: JWT access and refresh tokens
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthToken'
+        "401":
+          description: Invalid credentials
+  /auth/refresh:
+    post:
+      tags: [authentication]
+      operationId: refreshToken
+      security: []
+      responses:
+        "200":
+          description: A refreshed JWT access token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthToken'
+  /auth/logout:
+    post:
+      tags: [authentication]
+      operationId: logout
+      responses:
+        "204":
+          description: Logout acknowledged
+  /api/v1/users/me:
+    get:
+      tags: [users]
+      operationId: getCurrentUser
+      responses:
+        "200":
+          description: The authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+  /api/v1/users/{userId}/collections:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    get:
+      tags: [collections]
+      operationId: listCollections
+      responses:
+        "200":
+          description: Collections owned by the authenticated user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Collection'
+        "403":
+          description: Authenticated user does not own the requested resource
+    post:
+      tags: [collections]
+      operationId: createCollection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Collection'
+  /api/v1/users/{userId}/collections/{collectionId}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+      - name: collectionId
+        in: path
+        required: true
+        schema:
+        type: string
+        format: uuid
+    get:
+      tags: [collections]
+      operationId: getCollection
+      responses:
+        "200":
+        description: A collection
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Collection'
+    patch:
+      tags: [collections]
+      operationId: updateCollection
+      requestBody:
+        required: true
+        content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Collection'
+      responses:
+        "200":
+        description: Updated collection
+    delete:
+      tags: [collections]
+      operationId: deleteCollection
+      responses:
+        "204":
+        description: Collection deleted
+  /api/v1/users/{userId}/collections/{collectionId}/items:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+      - name: collectionId
+        in: path
+        required: true
+        schema:
+        type: string
+        format: uuid
+    get:
+      tags: [collection-items]
+      operationId: listCollectionItems
+      responses:
+        "200":
+        description: Collection items
+    post:
+      tags: [collection-items]
+      operationId: createCollectionItem
+      requestBody:
+        required: true
+        content:
+        application/json:
+          schema:
+            type: object
+            required: [railwayModelId]
+            properties:
+              railwayModelId:
+                type: string
+              addedDate:
+                type: string
+                format: date
+              notes:
+                type: string
+      responses:
+        "201":
+        description: Collection item created
+  /api/v1/users/{userId}/railway-model-proposals:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    get:
+      tags: [proposals]
+      operationId: listUserRailwayModelProposals
+      responses:
+        "200":
+        description: User proposals
+    post:
+      tags: [proposals]
+      operationId: createRailwayModelProposal
+      requestBody:
+        required: true
+        content:
+        application/json:
+          schema:
+            type: object
+            required: [manufacturerId, productCode, railwayId, category, name]
+            properties:
+              manufacturerId:
+                type: string
+              productCode:
+                type: string
+              railwayId:
+                type: string
+              category:
+                type: string
+              name:
+                type: object
+      responses:
+        "201":
+        description: Proposal created
+  /api/v1/admin/railway-model-proposals:
+    get:
+      tags: [admin]
+      operationId: listPendingRailwayModelProposals
+      responses:
+        "200":
+        description: Pending proposals
+  /api/v1/admin/railway-model-proposals/{proposalId}:
+    parameters:
+      - name: proposalId
+        in: path
+        required: true
+        schema:
+        type: string
+        format: uuid
+    patch:
+      tags: [admin]
+      operationId: reviewRailwayModelProposal
+      requestBody:
+        required: true
+        content:
+        application/json:
+          schema:
+            type: object
+            required: [status]
+            properties:
+              status:
+                type: string
+                enum: [APPROVED, REJECTED]
+              reviewFeedback:
+                type: string
+      responses:
+        "200":
+        description: Proposal reviewed
+  /api/v1/users/{userId}/favorite-sellers:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+    get:
+      tags: [sellers]
+      operationId: listFavoriteSellers
+      responses:
+        "200":
+        description: Favorite sellers
+  /api/v1/users/{userId}/favorite-sellers/{sellerId}:
+    parameters:
+      - $ref: '#/components/parameters/UserId'
+      - name: sellerId
+        in: path
+        required: true
+        schema:
+        type: string
+        format: uuid
+    post:
+      tags: [sellers]
+      operationId: addFavoriteSeller
+      responses:
+        "204":
+        description: Seller favorited
+    delete:
+      tags: [sellers]
+      operationId: removeFavoriteSeller
+      responses:
+        "204":
+        description: Seller unfavorited
+      responses:
+        "201":
+          description: Collection created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Collection'

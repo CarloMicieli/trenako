@@ -6,22 +6,46 @@
       {
         "ordinal": 0,
         "name": "railway_id: RailwayId",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "railway_id"
+          }
+        }
       },
       {
         "ordinal": 1,
         "name": "name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "name"
+          }
+        }
       },
       {
         "ordinal": 2,
         "name": "abbreviation",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "abbreviation"
+          }
+        }
       },
       {
         "ordinal": 3,
         "name": "registered_company_name",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "registered_company_name"
+          }
+        }
       },
       {
         "ordinal": 4,
@@ -46,42 +70,90 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "organization_entity_type"
+          }
         }
       },
       {
         "ordinal": 5,
         "name": "description_de",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "description_de"
+          }
+        }
       },
       {
         "ordinal": 6,
         "name": "description_en",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "description_en"
+          }
+        }
       },
       {
         "ordinal": 7,
         "name": "description_fr",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "description_fr"
+          }
+        }
       },
       {
         "ordinal": 8,
         "name": "description_it",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "description_it"
+          }
+        }
       },
       {
         "ordinal": 9,
         "name": "country",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "country"
+          }
+        }
       },
       {
         "ordinal": 10,
         "name": "operating_since",
-        "type_info": "Date"
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "operating_since"
+          }
+        }
       },
       {
         "ordinal": 11,
         "name": "operating_until",
-        "type_info": "Date"
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "operating_until"
+          }
+        }
       },
       {
         "ordinal": 12,
@@ -96,12 +168,24 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "status"
+          }
         }
       },
       {
         "ordinal": 13,
         "name": "gauge_meters",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "gauge_meters"
+          }
+        }
       },
       {
         "ordinal": 14,
@@ -119,62 +203,134 @@
               ]
             }
           }
+        },
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "track_gauge"
+          }
         }
       },
       {
         "ordinal": 15,
         "name": "headquarters!: Vec<String>",
-        "type_info": "VarcharArray"
+        "type_info": "VarcharArray",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "headquarters"
+          }
+        }
       },
       {
         "ordinal": 16,
         "name": "total_length_mi",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "total_length_mi"
+          }
+        }
       },
       {
         "ordinal": 17,
         "name": "total_length_km",
-        "type_info": "Numeric"
+        "type_info": "Numeric",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "total_length_km"
+          }
+        }
       },
       {
         "ordinal": 18,
         "name": "contact_email",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "contact_email"
+          }
+        }
       },
       {
         "ordinal": 19,
         "name": "contact_website_url",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "contact_website_url"
+          }
+        }
       },
       {
         "ordinal": 20,
         "name": "contact_phone",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "contact_phone"
+          }
+        }
       },
       {
         "ordinal": 21,
         "name": "socials_facebook",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "socials_facebook"
+          }
+        }
       },
       {
         "ordinal": 22,
         "name": "socials_instagram",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "socials_instagram"
+          }
+        }
       },
       {
         "ordinal": 23,
         "name": "socials_linkedin",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "socials_linkedin"
+          }
+        }
       },
       {
         "ordinal": 24,
         "name": "socials_twitter",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "socials_twitter"
+          }
+        }
       },
       {
         "ordinal": 25,
         "name": "socials_youtube",
-        "type_info": "Varchar"
+        "type_info": "Varchar",
+        "origin": {
+          "Table": {
+            "table": "railways",
+            "name": "socials_youtube"
+          }
+        }
       }
     ],
     "parameters": {

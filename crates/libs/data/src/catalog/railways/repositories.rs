@@ -24,7 +24,7 @@ pub struct RailwaysRepository;
 impl<'db> NewRailwayRepository<'db, PgUnitOfWork<'db>> for RailwaysRepository {
     async fn exists(&self, railway_id: &RailwayId, unit_of_work: &mut PgUnitOfWork) -> Result<bool, anyhow::Error> {
         let result = sqlx::query!(
-            "SELECT railway_id FROM railways WHERE railway_id = $1 LIMIT 1",
+            "SELECT railway_id FROM railways WHERE railway_id = $1 AND deleted_at IS NULL LIMIT 1",
             railway_id
         )
         .fetch_optional(&mut *unit_of_work.transaction)
@@ -154,6 +154,7 @@ impl<'db> FindAllRailwaysRepository<'db, PgUnitOfWork<'db>> for RailwaysReposito
                 last_modified_at,
                 version
             FROM railways
+            WHERE deleted_at IS NULL
             ORDER BY name"#,
         )
         .fetch_all(&mut *unit_of_work.transaction)
@@ -204,7 +205,7 @@ impl<'db> FindRailwayByIdRepository<'db, PgUnitOfWork<'db>> for RailwaysReposito
                 last_modified_at,
                 version
             FROM railways 
-            WHERE railway_id = $1"#,
+            WHERE railway_id = $1 AND deleted_at IS NULL"#,
             railway_id
         )
         .fetch_optional(&mut *unit_of_work.transaction)

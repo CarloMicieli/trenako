@@ -11,6 +11,7 @@ pub mod catalog_items;
 pub mod manufacturers;
 pub mod railways;
 pub mod scales;
+mod soft_delete;
 
 pub fn catalog_router() -> Router<AppState> {
     manufacturers_router()

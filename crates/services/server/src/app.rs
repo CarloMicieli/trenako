@@ -1,5 +1,7 @@
+use crate::auth::auth_router;
 use crate::catalog::catalog_router;
 use crate::health_check;
+use crate::multi_user::multi_user_router;
 use crate::state::AppState;
 use axum;
 use axum::Router;
@@ -48,6 +50,8 @@ pub fn build_app(settings: &Settings) -> Router {
     let x_request_id = HeaderName::from_static("x-request-id");
 
     catalog_router()
+        .merge(auth_router())
+        .merge(multi_user_router())
         .merge(management_router)
         .with_state(app_state.clone())
         .layer(prometheus_layer)
