@@ -54,8 +54,8 @@ thiserror           = "2.0.21"
 tokio               = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
 tower               = { version = "0.5.3", features = ["limit", "timeout"] }
 tower-http          = { version = "0.6.11", features = ["compression-gzip", "propagate-header", "request-id", "trace"] }
-tracing             = { version = "0.1.44", features = ["attributes"] }
-tracing-subscriber  = { version = "0.3.23", features = ["env-filter", "fmt", "json", "registry", "std"] }
+tracing             = { version = "0.1.45", features = ["attributes"] }
+tracing-subscriber  = { version = "0.3.24", features = ["env-filter", "fmt", "json", "registry", "std"] }
 url                 = { version = "2.5.9", features = ["serde"] }
 uuid                = { version = "1.29.3", features = ["serde", "v4"] }
 validator           = { version = "0.20.0", features = ["derive"] }
