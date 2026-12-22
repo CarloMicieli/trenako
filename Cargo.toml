@@ -20,27 +20,27 @@ version         = "0.1.0"
 anyhow              = "1.0.105"
 async-trait         = "0.1.92"
 axum                = "0.8.9"
-axum-prometheus     = "0.9.0"
+axum-prometheus     = "0.11.0"
 chrono              = { version = "0.4.46", features = ["serde"] }
 clap                = { version = "4.6.10", features = ["derive"] }
 config              = { version = "0.15.27", default-features = false, features = ["yaml"] }
 csv                 = "1.4.0"
-testcontainers      = "0.27.3"
+testcontainers      = "0.29.2"
 handlebars          = "6.4.4"
 http                = "1.6.0"
 http-body-util      = "0.1.5"
 hyper               = { version = "1.13.1", features = ["http1", "server"] }
 isocountry          = "0.3.2"
-itertools           = "0.14.0"
-jsonschema          = "0.38.1"
+itertools           = "0.16.0"
+jsonschema          = "0.67.0"
 lazy_static         = "1.5.1"
 mime                = "0.3.18"
-metrics             = "0.24.6"
+metrics             = "0.25.1"
 pretty_assertions   = "1.4.1"
-rand                = "0.9.5"
+rand                = "0.10.5"
 regex               = "1.13.2"
 reqwest             = { version = "0.13.5", features = ["json"] }
-rstest              = "0.26.1"
+rstest              = "0.29.1"
 rust_decimal        = { version = "1.43.0", features = ["serde-with-float"] }
 rust_decimal_macros = "1.40.0"
 secrecy             = { version = "0.10.3", features = ["serde"] }
@@ -48,18 +48,18 @@ serde               = { version = "1.0.230", features = ["derive"] }
 serde_derive        = "1.0.230"
 serde_json          = "1.0.157"
 slug                = "0.1.6"
-strum               = "0.27.2"
-strum_macros        = "0.27.2"
+strum               = "0.28.0"
+strum_macros        = "0.28.0"
 thiserror           = "2.0.21"
-tokio               = { version = "1.54.2", features = ["macros", "rt-multi-thread"] }
+tokio               = { version = "1.55.0", features = ["macros", "rt-multi-thread"] }
 tower               = { version = "0.5.3", features = ["limit", "timeout"] }
-tower-http          = { version = "0.6.11", features = ["compression-gzip", "propagate-header", "request-id", "trace"] }
+tower-http          = { version = "0.7.1", features = ["compression-gzip", "propagate-header", "request-id", "trace"] }
 tracing             = { version = "0.1.45", features = ["attributes"] }
 tracing-subscriber  = { version = "0.3.24", features = ["env-filter", "fmt", "json", "registry", "std"] }
 url                 = { version = "2.5.9", features = ["serde"] }
 uuid                = { version = "1.29.3", features = ["serde", "v4"] }
-validator           = { version = "0.20.0", features = ["derive"] }
-walkdir             = "2.5.1"
+validator           = { version = "0.21.0", features = ["derive"] }
+walkdir             = "3.1.1"
 
 [workspace.dependencies.sqlx]
 version = "0.9.1"
@@ -76,7 +76,7 @@ features = [
 ]
 
 [workspace.dependencies.fake]
-version = "4.4.0"
+version = "5.1.0"
 default-features = false
 features = [
     "chrono",
